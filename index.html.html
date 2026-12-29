@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Album Finder</title>
+  <style>
+    body { font-family: sans-serif; background: #101014; color: white; padding: 20px; }
+    input, button { padding: 10px; font-size: 16px; }
+    li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>Album Finder</h1>
+  <input id="query" placeholder="Try: mira">
+  <button id="search">Search</button>
+  <ul id="results"></ul>
+
+  <script>
+    const albums = [
+      { artist: "Mira Vale", title: "Glass Orchard", year: 2021 },
+      { artist: "Mira Vale", title: "Static Bloom", year: 2025 },
+      { artist: "The Paper Lanterns", title: "Slow Harbour", year: 2019 },
+      { artist: "Seedhe Maut", title: "Bayaan", year: 2018 },
+      { artist: "Seedhe Maut", title: "Nayaab", year: 2022 },
+      { artist: "Seedhe Maut", title: "Lunch Break", year: 2023 }
+    ];
+
+    document.getElementById("search").onclick = function () {
+      const text = document.getElementById("query").value.toLowerCase();
+      const found = albums.filter(a => a.artist.toLowerCase().includes(text));
+      const list = document.getElementById("results");
+      list.textContent = "";
+
+      for (const a of found) {
+        const item = document.createElement("li");
+        item.textContent = a.artist + " - " + a.title + " (" + a.year + ")";
+        list.appendChild(item);
+      }
+      if (found.length === 0) list.textContent = "No albums found.";
+    };
+  </script>
+</body>
+</html>
